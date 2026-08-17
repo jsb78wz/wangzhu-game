@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猜数字小游戏 - 王猪传媒制作</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Microsoft Yahei}
+        body{
+            background:#181828;
+            color:#fff;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+            flex-direction: column;
+        }
+        .box{
+            background:#272942;
+            padding:32px;
+            border-radius:16px;
+            width:100%;
+            max-width:420px;
+            text-align:center;
+            box-shadow:0 0 25px #41447a55;
+        }
+        h1{
+            margin-bottom:14px;
+            color:#ffd24d;
+        }
+        .tip{
+            margin:18px 0;
+            font-size:18px;
+            min-height:26px;
+        }
+        input{
+            width:100%;
+            padding:13px;
+            font-size:18px;
+            border-radius:8px;
+            border:none;
+            text-align:center;
+            margin-bottom:16px;
+        }
+        .btn-group{
+            display:flex;
+            gap:12px;
+        }
+        button{
+            flex:1;
+            padding:13px;
+            border:none;
+            border-radius:8px;
+            font-size:17px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+        #guessBtn{
+            background:#ffd24d;
+            color:#111;
+        }
+        #resetBtn{
+            background:#555888;
+            color:#fff;
+        }
+        .count{
+            margin-top:20px;
+            font-size:16px;
+            color:#bbbbdd;
+        }
+        .copyright{
+            margin-top:32px;
+            color:#ffd24d;
+            font-size:16px;
+            letter-spacing:1px;
+            text-align:center;
+            /* 发光闪烁动画 */
+            animation: shine 1.2s infinite alternate;
+        }
+        @keyframes shine {
+            from {
+                text-shadow: 0 0 6px #ffd24d,0 0 12px #ffb800;
+                color:#ffd24d;
+            }
+            to {
+                text-shadow: 0 0 14px #ffd24d,0 0 26px #ffb800,0 0 40px #ff8c00;
+                color:#fff8cc;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>🎯 猜数字游戏</h1>
+    <p>我想好了一个 1 ~ 100 的整数，请你来猜猜看！</p>
+    <div class="tip" id="tip"></div>
+    <input type="number" id="numInput" placeholder="输入1‑100数字" min="1" max="100">
+    <div class="btn-group">
+        <button id="guessBtn">提交猜测</button>
+        <button id="resetBtn">重新开局</button>
+    </div>
+    <div class="count">猜测次数：<span id="tryCount">0</span></div>
+</div>
+
+<div class="copyright">
+    王猪传媒制作
+</div>
+
+<script>
+let answer = 0;
+let count = 0;
+const tipDom = document.getElementById('tip');
+const inputDom = document.getElementById('numInput');
+const countDom = document.getElementById('tryCount');
+
+function newGame(){
+    answer = Math.floor(Math.random() * 100) + 1;
+    count = 0;
+    tipDom.innerText = "";
+    inputDom.value = "";
+    countDom.innerText = count;
+}
+
+document.getElementById("guessBtn").onclick = function(){
+    const val = parseInt(inputDom.value);
+    if(isNaN(val) || val<1 || val>100){
+        tipDom.innerText = "⚠️ 请输入1‑100之间有效数字";
+        tipDom.style.color="#ff7777";
+        return;
+    }
+    count++;
+    countDom.innerText = count;
+    if(val > answer){
+        tipDom.innerText = "📉 太大了，再小一点！";
+        tipDom.style.color="#ffaa66";
+    }else if(val < answer){
+        tipDom.innerText = "📈 太小了，再大一点！";
+        tipDom.style.color="#88ddff";
+    }else{
+        tipDom.innerText = `🎉恭喜猜对！答案就是${answer}，一共猜了${count}次！`;
+        tipDom.style.color="#7dff8b";
+    }
+};
+document.getElementById("resetBtn").onclick = newGame;
+newGame();
+</script>
+</body>
+</html>
